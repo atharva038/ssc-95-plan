@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road to 95%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('ssc95-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* VOICE: a caring elder sibling's study notebook — direct, encouraging, honest about the gap.
+   IDEA: a ruled school notebook (pink margin, blue rules) marked up in blue ink and red teacher's pen.
+   PICTURE: today's to-do page of the notebook, then the marks sheet redrawn as bars with red-pen targets.
+   COLOUR and TYPE: paper white / night navy, ruled blue, margin pink, ink blue, red pen; Kalam (handwritten, Devanagari) + Hind.
+   LAYOUT: title + countdown, Today and This week side by side, marks chart, phases, all weeks, playbooks, chapter checklist. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#111626);--ink:light-dark(#1d2433,#e6e8ef);--mut:light-dark(#5b6274,#9ba2b5);
+--rule:light-dark(#dbe5f3,#1b2337);--margin:light-dark(#e2557f,#a9435f);--pen:light-dark(#1d3fa8,#93abff);
+--red:light-dark(#cf2438,#ff7180);--card:light-dark(#ffffff,#172036);--edge:light-dark(#c9d3e4,#2b3550);--soft:light-dark(#eef2fb,#1f2a47);
+--hi:light-dark(#fff1f3,#2a1a2a);--onpen:light-dark(#ffffff,#0f1424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Hind,system-ui,sans-serif;overflow-x:clip;
+background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+body::before{content:"";position:fixed;top:0;bottom:0;left:clamp(10px,4vw,56px);width:2px;background:var(--margin);opacity:.7;pointer-events:none}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px) clamp(22px,3.5vw,48px) calc(clamp(10px,4vw,56px) + max(3vw,14px))}
+.band+.band{padding-top:0}
+.wrap{max-width:1120px}
+h1,h2,.hand{font-family:Kalam,cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);color:var(--pen)}
+h2{font-size:clamp(28px,4vw,36px);color:var(--pen);margin-bottom:6px}
+p{margin:.3em 0 .8em;max-width:70ch}
+.sub{color:var(--mut);font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-bottom:22px}
+.count{font-family:Kalam,cursive;color:var(--red);text-align:right;line-height:1}
+.count b{font-size:clamp(48px,9vw,76px);display:block}.count span{font-size:18px}
+.bar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--pen)}
+.btn.pri{background:var(--pen);color:var(--onpen);border-color:var(--pen)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:clamp(14px,2.4vw,24px)}
+.now2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:22px}
+.today{border:2px solid var(--red)}
+.th{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.th .hand{font-size:clamp(26px,3.6vw,32px);color:var(--red)}
+.meta{color:var(--mut);font-size:14px}
+.tl{list-style:none;margin:10px 0 0;padding:0}
+.tl li{border-bottom:1px dashed var(--edge)}.tl li:last-child{border:0}
+.tl label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;cursor:pointer;align-items:start}
+.tl input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--red)}
+.tl b{display:block;font-size:13px;color:var(--pen);font-weight:600;letter-spacing:.01em}
+.tl input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.nav .meta{margin-left:auto}
+.wk h3{font-family:Kalam,cursive;font-size:26px;margin:0;color:var(--pen);line-height:1.1}
+.wk dl{margin:10px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.wk dt{color:var(--mut)}.wk dd{margin:0}
+.bars{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:11.5em minmax(0,1fr) 7.5em;gap:12px;align-items:center}
+.row .nm{font-weight:600;line-height:1.25}.row .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.track{position:relative;height:22px;background:var(--soft);border-radius:4px}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--pen);border-radius:4px 0 0 4px;transform-origin:left;animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleX(0)}}
+.tgt{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--red);border-radius:2px}
+.gap{font-family:Kalam,cursive;color:var(--red);font-size:19px;white-space:nowrap;text-align:right;line-height:1.1}
+.gap small{display:block;font-family:Hind;color:var(--mut);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;color:var(--mut);font-size:14px}
+.key i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--pen)}
+.key i.r{width:3px;height:16px;background:var(--red)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.sum div{border-top:2px solid var(--edge);padding-top:8px}
+.sum b{font-family:Kalam,cursive;font-size:30px;display:block;line-height:1.1}
+.sum .now b{color:var(--pen)}.sum .t b{color:var(--red)}
+.note{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:18px 0 0}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.ph{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:16px}
+.ph.on{border:2px solid var(--red)}
+.ph .d{font-size:14px;color:var(--mut);white-space:nowrap}.ph h3{font-family:Kalam,cursive;font-size:24px;margin:2px 0 6px;color:var(--pen)}
+.ph .now{display:none;font-family:Kalam,cursive;color:var(--red)}.ph.on .now{display:inline}
+.ph ul,.pb ul{margin:0;padding-left:1.1em}.ph li,.pb li{margin:.25em 0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--edge)}
+th{font-weight:600;color:var(--mut);font-size:14px;background:var(--soft)}
+tr.on td{background:var(--hi)}tr.on td:first-child{box-shadow:inset 3px 0 var(--red)}
+td.w{white-space:nowrap;font-weight:600}
+.tw{border:1px solid var(--edge);border-radius:10px;overflow:hidden;margin-top:14px}
+.pbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
+.pb{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:16px}
+.pb h3{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pb h3 span{font-family:Kalam,cursive;color:var(--red);font-weight:400;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button[aria-pressed=true]{background:var(--pen);color:var(--onpen);border-color:var(--pen)}
+.tabs button small{opacity:.75;margin-left:6px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--edge)}
+.chk label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);min-height:44px;cursor:pointer;white-space:nowrap}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+.chk .g{font-size:13px;color:var(--mut);padding-top:10px}
+.prog{height:8px;background:var(--soft);border-radius:4px;margin:6px 0 4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .4s}
+.small{font-size:14px;color:var(--mut)}
+.link{font:inherit;font-size:14px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px}
+input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);width:min(100%,320px)}
+@media(max-width:860px){.now2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.phases{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.count{text-align:left}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.row .track{grid-column:1/-1;grid-row:2}
+.sum{grid-template-columns:minmax(0,1fr)}.sum b{font-size:26px}.wk dl{grid-template-columns:minmax(0,1fr);gap:0 0}.wk dd{margin-bottom:8px}.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.nav .btn{padding:6px 8px}.nav .meta{margin-left:0;grid-column:1/-1}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--edge)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none}.prog i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <div class="bar"><button class="btn" id="theme" type="button">Dark mode</button></div>
+  <div class="top">
+    <div>
+      <h1>Road to 95% in the SSC Board</h1>
+      <p class="sub">Board exam starts 15 February 2027. Prelim score: 73%. Open this page every day: it shows what to study today and this week.</p>
+    </div>
+    <div class="count"><b id="days">—</b><span id="dayslbl">days left</span></div>
+  </div>
+
+  <div class="now2">
+    <div class="card today">
+      <div class="th"><span class="hand" id="tdTitle">Today</span><span class="meta" id="tdMeta"></span></div>
+      <ul class="tl" id="tdList"></ul>
+      <div class="nav">
+        <button class="btn" type="button" id="prev">← Previous</button>
+        <button class="btn pri" type="button" id="home">Today</button>
+        <button class="btn" type="button" id="next">Next →</button>
+        <span class="meta" id="tdDone"></span>
+      </div>
+    </div>
+    <div class="card wk" id="wk"></div>
+  </div>
+
+  <div class="card">
+    <div class="bars" id="bars"></div>
+    <div class="key"><span><i></i>Prelim marks</span><span><i class="r"></i>Target for the board exam</span><span>Red number = marks to win</span></div>
+    <div class="sum">
+      <div class="now"><b>352 / 480</b>Prelim, written papers (73.3%)</div>
+      <div class="t"><b>456 / 480</b>Target, written papers (95%)</div>
+      <div><b>+104 marks</b>to win, mostly from 4 papers</div>
+    </div>
+    <p class="note">Hitting 95% means losing <b>no more than about 3 marks per paper</b>, and getting 19–20 out of 20 in every internal/oral. That is a big jump from 73%. It can be done in 10 weeks only if the weak papers get most of the study. Maths is already at 73/80, so it only needs daily upkeep.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Three phases</h2>
+  <div class="phases" id="phases"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>All weeks</h2>
+  <p class="small">Every Sunday is a test day. The current week is marked in red.</p>
+  <div class="tw scroll"><table class="stack" id="weeks"><thead><tr><th>Week</th><th>Science I</th><th>Science II</th><th>Technical</th><th>Geography</th><th>Languages</th><th>Maths / History</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How to win marks in each paper</h2>
+  <div class="pbs" id="pbs"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Chapter checklist</h2>
+  <p>Tick <b>R1</b> once a chapter is studied properly and its exercise is done. Tick <b>R2</b> after the second revision with the question bank. Ticks are saved only on the phone or computer where they are made.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Subject"></div>
+  <div class="prog"><i id="pbar"></i></div><div class="small" id="ptxt"></div>
+  <ul class="chk" id="chk"></ul>
+  <button class="link" id="reset" type="button">Clear ticks for this subject</button>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Your part, as the elder sibling</h2>
+  <div class="card"><ul style="margin:0;padding-left:1.1em">
+    <li><b>Every night:</b> look at his blank-page recall sheet. If it is thin, the day's study didn't stick, so he re-reads that topic the next day.</li>
+    <li><b>Twice a week:</b> check one English and one Marathi writing task against the board format: heading, layout, word limit.</li>
+    <li><b>Every test day:</b> correct the test strictly, the way a board examiner would, and write the score here: <span id="logwrap"></span></li>
+    <li><b>Watch the trend, not one score.</b> If a subject stays below its red target for 2 tests in a row, give it extra time the next week.</li>
+    <li>Ask his class teacher about the <b>internal/oral/practical dates</b>. Those 20 marks per subject are the easiest part of 95%.</li>
+  </ul></div>
+  <p class="small" style="margin-top:14px">Chapters are from the textbook contents pages you sent. Mark targets assume 80 written marks plus 20 internal per subject; check this with the school, especially for the Technical subject.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* theme */
+const root=document.documentElement;
+const eff=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const lbl=()=>{$('theme').textContent=eff()==='dark'?'Light mode':'Dark mode';$('theme').setAttribute('aria-label','Switch to '+(eff()==='dark'?'light':'dark')+' mode')};
+$('theme').addEventListener('click',()=>{const t=eff()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('ssc95-theme',t)}catch(e){}lbl()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',lbl);lbl();
+
+/* marks */
+const S=[
+ {n:'Technical (Electrical)',now:49,of:80,t:73},{n:'English',now:57,of:80,t:76},
+ {n:'Science I',sub:'Physics + Chemistry',now:22,of:40,t:37},{n:'Geography',now:25,of:40,t:38},
+ {n:'Marathi',now:64,of:80,t:76},{n:'Science II',sub:'Biology',now:28,of:40,t:38},
+ {n:'History + Pol. Sci.',now:34,of:40,t:39},{n:'Maths I',sub:'Algebra',now:37,of:40,t:40},{n:'Maths II',sub:'Geometry',now:36,of:40,t:39}];
+$('bars').innerHTML=S.map(s=>`<div class="row"><div class="nm">${s.n}${s.sub?`<small>${s.sub}</small>`:''}</div>
+<div class="track" role="img" aria-label="${s.n}: ${s.now} of ${s.of}, target ${s.t}"><div class="fill" style="width:${s.now/s.of*100}%"></div><div class="tgt" style="left:calc(${s.t/s.of*100}% - 1px)"></div></div>
+<div class="gap">+${s.t-s.now}<small>${s.now} → ${s.t} / ${s.of}</small></div></div>`).join('');
+
+/* dates */
+const D=(m,d)=>new Date(m<6?2027:2026,m,d);
+const n0=new Date();const today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
+const START=D(11,4),END=D(1,14),EXAM=D(1,15);
+const left=Math.round((EXAM-today)/864e5);
+$('days').textContent=left>0?left:'0';$('dayslbl').textContent=left>0?'days left until 15 Feb':'Exam has started. All the best!';
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const ymd=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const fmt=(d,o)=>d.toLocaleDateString('en-IN',o||{weekday:'long',day:'numeric',month:'long'});
+
+/* phases */
+const P=[
+ {n:'Fix the leaks',a:START,b:D(0,3),d:'4 Dec – 3 Jan',l:['Re-learn <b>Science I, Technical, Geography and English writing</b> from the textbook, chapter by chapter','Every textbook exercise question, written out, not just read','Maths: a little every day, so it doesn’t slip','Every Sunday: test on that week’s chapters']},
+ {n:'Second round + question bank',a:D(0,4),b:D(0,24),d:'4 Jan – 24 Jan',l:['Second revision of <b>every</b> subject, now including History and Political Science','Past board papers and the board’s question bank, chapter by chapter','Maps, graphs, diagrams and formulas every day','Last week: one full timed paper per day']},
+ {n:'Exam mode',a:D(0,25),b:END,d:'25 Jan – 14 Feb',l:['<b>One full board paper every day</b>, in the board’s order','Round 1: 25 Jan – 2 Feb. Round 2: 3 – 11 Feb','Correct it the same day; go over the mistake notebook','12–14 Feb: only revision. No new topics. Sleep well']}];
+const phaseOf=d=>P.find(p=>d>=p.a&&d<=p.b);
+$('phases').innerHTML=P.map(p=>`<div class="ph${today>=p.a&&today<=p.b?' on':''}"><div class="d">${p.d} <span class="now">· now</span></div><h3>${p.n}</h3><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* weeks */
+const T=['ELE 201 विद्युत औष्णिक उपकरणे','ELE 202 इलेक्ट्रिक बेल','ELE 203 ट्यूबलाईट','ELE 204 सिंगल फेज ट्रान्सफॉर्मर','ELE 205 डी.सी. पॉवर सप्लाय','ELE 206 सोलर सेल','ELE 207 बॅटरी व इमर्जन्सी लाईट','ELE 208 घरगुती वायरिंग','ELE 209 सिंगल फेज मोटर','ELE 210 इंडक्शन कुकर / हॉट प्लेट'];
+const ORD=['Marathi','English','Maths I','Maths II','Science I','Science II','History + Pol. Sci.','Geography','Technical'];
+const paper=s=>[[s,'Full board paper with a timer, like the real exam. No book, no phone.'],['Checking','Correct it the same day against the textbook. Write the score in the test log at the bottom of this page.'],['Fix','Re-learn every chapter where marks were lost and add each mistake to the mistake notebook.'],['Daily upkeep','One map, five formulas, two diagrams: whichever is weakest.']];
+const WK=[
+ {a:START,b:D(11,13),l:'Week 1 · 4–13 Dec',
+  sci1:['Gravitation','Periodic Classification of Elements','Chemical Reactions and Equations'],sci2:['Heredity and Evolution','Life Processes Part 1'],
+  tech:T.slice(0,2),geo:['१ क्षेत्रभेट','२ स्थान-विस्तार (India + Brazil maps)'],
+  lang:['English: formal letter','Marathi व्याकरण: समास','English: informal letter','Marathi व्याकरण: अलंकार','English: email writing','Marathi व्याकरण: वाक्प्रचार, शब्दसिद्धी'],
+  math:['Algebra 1: Linear Equations','Geometry 1: Similarity','Algebra 2: Quadratic Equations','Geometry 2: Pythagoras Theorem']},
+ {a:D(11,14),b:D(11,20),l:'Week 2 · 14–20 Dec',
+  sci1:['Effects of Electric Current','Heat'],sci2:['Life Processes Part 2','Environmental Management'],tech:T.slice(2,4),geo:['३ प्राकृतिक रचना व जलप्रणाली','४ हवामान'],
+  lang:['English: speech writing','Marathi: पत्रलेखन','English: report writing','Marathi: बातमी लेखन','English: speech (second topic)','Marathi व्याकरण: वाक्यरूपांतर'],
+  math:['Algebra 3: Arithmetic Progression','Geometry 3: Circle (12 marks)','Geometry 3: Circle, harder sums']},
+ {a:D(11,21),b:D(11,27),l:'Week 3 · 21–27 Dec',
+  sci1:['Refraction of Light','Lenses'],sci2:['Towards Green Energy','Animal Classification'],tech:T.slice(4,7),geo:['५ नैसर्गिक वनस्पती व प्राणी','६ लोकसंख्या'],
+  lang:['English: story writing','Marathi: जाहिरात लेखन','English: expansion of an idea','Marathi: कथालेखन','English: interview questions','Marathi: निबंध'],
+  math:['Algebra 4: Financial Planning','Algebra 5: Probability','Geometry 4: Constructions','Geometry 5: Co-ordinate Geometry (12 marks)']},
+ {a:D(11,28),b:D(0,3),l:'Week 4 · 28 Dec–3 Jan',
+  sci1:['Metallurgy','Carbon Compounds','Space Missions'],sci2:['Microbiology','Cell Biology and Biotechnology','Social Health','Disaster Management'],tech:T.slice(7,10),geo:['७ मानवी वस्ती','८ अर्थव्यवस्था आणि व्यवसाय','९ पर्यटन, वाहतूक आणि संदेशवहन'],
+  lang:['English grammar: Do as directed','Marathi: कवितेचे रसग्रहण','English: poem appreciation','Marathi व्याकरण: full revision','English grammar: Do as directed (second set)','English + Marathi: revise every writing format'],
+  math:['Algebra 6: Statistics','Geometry 6: Trigonometry','Geometry 7: Mensuration']},
+ {a:D(0,4),b:D(0,10),l:'Week 5 · 4–10 Jan',r:1,
+  sci1:['Ch 1 Gravitation + Ch 2 Periodic Classification: board questions','Ch 3 Chemical Reactions + Ch 4 Electric Current: board questions','Ch 5 Heat: board questions + numericals'],
+  sci2:['Ch 1–2: board questions + diagrams','Ch 3: board questions + diagrams','Ch 4–5: board questions'],
+  tech:['ELE 201–202: symbols, diagrams, faults','ELE 203–204: symbols, diagrams, faults','ELE 205: diagrams + numericals'],
+  geo:['Ch 1–2 + map filling','Ch 3 + map filling','Ch 4–5 + map reading'],
+  lang:['English Unit 1: textbook questions','Marathi भाग १: प्रश्नोत्तरे','English Unit 2: textbook questions','Marathi भाग २: प्रश्नोत्तरे','English: 2 unseen passages','Marathi: 2 उतारे + व्याकरण'],
+  math:['Algebra 1–2: board questions','Geometry 1–2: board questions','Algebra 3–4: board questions'],
+  his:['History 1–2: इतिहासलेखन','History 3: उपयोजित इतिहास','History 4: भारतीय कलांचा इतिहास','History 5: प्रसारमाध्यमे','Pol. Sci. 1: संविधानाची वाटचाल','Pol. Sci. 2: निवडणूक प्रक्रिया']},
+ {a:D(0,11),b:D(0,17),l:'Week 6 · 11–17 Jan',r:1,
+  sci1:['Ch 6 Refraction + Ch 7 Lenses: ray diagrams + numericals','Ch 8 Metallurgy + Ch 9 Carbon Compounds','Ch 10 Space Missions + every Science I diagram'],
+  sci2:['Ch 6–7: board questions','Ch 8–9: board questions + diagrams','Ch 10 + every Science II diagram'],
+  tech:['ELE 206–207: symbols, diagrams, faults','ELE 208: wiring diagrams from memory','ELE 209–210: diagrams, testing steps'],
+  geo:['Ch 6–7 + graph drawing','Ch 8 + graph reading','Ch 9 + full India and Brazil map practice'],
+  lang:['English Unit 3: textbook questions','Marathi भाग ३: प्रश्नोत्तरे','English Unit 4: textbook questions','Marathi भाग ४: प्रश्नोत्तरे','English grammar: full revision','Marathi व्याकरण: full revision'],
+  math:['Algebra 5–6: board questions','Geometry 3–5: board questions','Geometry 6–7: board questions'],
+  his:['History 6: मनोरंजनाची माध्यमे','History 7: खेळ आणि इतिहास','History 8: पर्यटन आणि इतिहास','History 9: ऐतिहासिक ठेव्यांचे जतन','Pol. Sci. 3: राजकीय पक्ष','Pol. Sci. 4–5: चळवळी, आव्हाने']},
+ {a:D(0,18),b:D(0,24),l:'Week 7 · 18–24 Jan',plan:'First full timed papers, one a day, weakest first: Science I, Science II, Technical, Geography, English, Marathi, then Maths I + II on Sunday.',
+  days:['Science I','Science II','Technical','Geography','English','Marathi'].map(paper).concat([[['Maths I','Full Maths I paper with a timer.'],['Maths II','Full Maths II paper with a timer, later in the day.'],['Checking','Correct both; every lost mark goes in the mistake notebook.']]])},
+ {a:D(0,25),b:D(1,2),l:'Week 8 · 25 Jan–2 Feb',plan:'One full paper every day, round 1, in board order: Marathi, English, Maths I, Maths II, Science I, Science II, History + Pol. Sci., Geography, Technical.',days:ORD.map(paper)},
+ {a:D(1,3),b:D(1,11),l:'Week 9 · 3–11 Feb',plan:'Round 2 in the same order. Every score should now be at or above its red target.',days:ORD.map(paper)},
+ {a:D(1,12),b:END,l:'Last 3 days · 12–14 Feb',plan:'Revision only. No new topics, no new papers. Sleep 8 hours.',days:[
+  [['Science + Maths','Read the mistake notebook. Revise all formulas, Science diagrams and numerical steps.'],['Before bed','Pack nothing yet; sleep on time.']],
+  [['Geography + History','Map filling and reading once more; History timelines and Pol. Sci. short notes.'],['Technical','All symbols and wiring diagrams, once each from memory.']],
+  [['Languages','Look through English and Marathi writing formats and grammar rules.'],['Get ready','Hall ticket, pens, pencil, geometry box, water bottle. Check the exam centre and the route.'],['Sleep','Early night. You are ready.']]]}];
+const weekOf=d=>WK.find(w=>d>=w.a&&d<=w.b);
+const studyDays=w=>{const a=[];for(let d=w.a;d<=w.b;d=addD(d,1))if(d.getDay()!==0)a.push(d);return a};
+const chunk=(L,slots,k)=>{const s=Math.round(k*L.length/slots),e=Math.round((k+1)*L.length/slots);return s<e?L.slice(s,e).join(' + '):'Finish and revise: '+L[Math.max(0,s-1)]};
+
+function tasksFor(d){
+ const w=weekOf(d);if(!w)return null;
+ if(w.days)return w.days[Math.round((d-w.a)/864e5)]||null;
+ if(d.getDay()===0)return[['Test day','Write a 1-hour test on everything studied this week (Science, Technical, Geography). Book closed, timer on.'],['Checking','Your brother corrects it strictly. Every lost mark goes into the mistake notebook with the right answer.'],['Fix','Re-learn the topics the test showed were weak, and finish anything left from this week.'],['Rest','Take the rest of the day off.']];
+ const sd=studyDays(w),n=sd.length,k=sd.findIndex(x=>+x===+d),h=Math.ceil(n/2),f=Math.floor(n/2),even=k%2===0,j=even?k/2:(k-1)/2;
+ const how=w.r?'':' — read it line by line in the textbook, then write out its exercise';
+ const out=[];
+ out.push(even?['Science I',chunk(w.sci1,h,j)+how]:['Science II',chunk(w.sci2,f,j)+how]);
+ out.push(even?['Technical',chunk(w.tech,h,j)+(w.r?'':' — tools, steps, faults and remedies, one diagram')]:['Geography',chunk(w.geo,f,j)+(w.r?'':' — then 15 minutes of map practice')]);
+ out.push(['Languages',chunk(w.lang,n,k)]);
+ out.push(['Maths','Practice set: '+chunk(w.math,n,k)+'. Write every step.']);
+ if(w.his)out.push(['History',chunk(w.his,n,k)+': timeline or concept map, then board questions']);
+ out.push(['Before bed','Blank-page recall: book closed, write down everything learned today. Show it to your brother.']);
+ return out;
+}
+
+let view=today<START?START:today>END?END:today;
+const DK='ssc95-days';const done=store.get(DK,{});
+function drawDay(){
+ const t=tasksFor(view),key=ymd(view),isT=+view===+today;
+ $('tdTitle').textContent=(isT?'Today · ':'')+fmt(view);
+ const w=weekOf(view),p=phaseOf(view);
+ $('tdMeta').textContent=today<START&&+view===+START?'Plan starts here, on day 1':(w?w.l.split(' · ')[0]:'')+(p?' · '+p.n:'');
+ $('tdList').innerHTML=t?t.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"${done[key+'|'+i]?' checked':''}><span><b>${esc(x[0])}</b>${esc(x[1])}</span></label></li>`).join(''):'<li style="padding:10px 0">Nothing planned for this day.</li>';
+ const c=t?t.filter((_,i)=>done[key+'|'+i]).length:0;
+ $('tdDone').textContent=t?`${c} of ${t.length} done`:'';
+ $('prev').disabled=+view<=+START;$('next').disabled=+view>=+END;
+ drawWeek(w);
+}
+function drawWeek(w){
+ if(!w){$('wk').innerHTML='';return}
+ const head=`<div class="meta">This week</div><h3>${esc(w.l)}</h3>`;
+ if(w.plan){$('wk').innerHTML=head+`<p style="margin-top:8px">${esc(w.plan)}</p><dl>${(w.days||[]).map((x,i)=>`<dt>${esc(fmt(addD(w.a,i),{weekday:'short',day:'numeric',month:'short'}))}</dt><dd>${esc(x[0][0])}</dd>`).join('')}</dl>`;return}
+ const rows=[['Science I',w.sci1],['Science II',w.sci2],['Technical',w.tech],['Geography',w.geo],['Languages',w.lang],['Maths',w.math]].concat(w.his?[['History',w.his]]:[]);
+ $('wk').innerHTML=head+`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1].join('; '))}</dd>`).join('')}<dt>Sunday</dt><dd>Test day on this week's chapters</dd></dl>`;
+}
+$('tdList').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;const k=ymd(view)+'|'+i;if(e.target.checked)done[k]=1;else delete done[k];store.set(DK,done);drawDay()});
+$('prev').addEventListener('click',()=>{view=addD(view,-1);drawDay()});
+$('next').addEventListener('click',()=>{view=addD(view,1);drawDay()});
+$('home').addEventListener('click',()=>{view=today<START?START:today>END?END:today;drawDay()});
+drawDay();
+
+$('weeks').tBodies[0].innerHTML=WK.map(w=>{const on=today>=w.a&&today<=w.b?' class="on"':'';const l=esc(w.l.replace('Week ',''));
+ if(w.plan)return`<tr${on}><td class="w">${l}</td><td colspan="6" data-l="Plan">${esc(w.plan)}</td></tr>`;
+ return`<tr${on}><td class="w">${l}</td>${[w.sci1,w.sci2,w.tech,w.geo,w.lang,w.math.concat(w.his||[])].map(c=>`<td>${esc(c.join('; '))}</td>`).join('')}</tr>`}).join('');
+
+/* playbooks */
+const PB=[
+ ['Technical (Electrical)','+24',['Make <b>one page per unit (ELE 201–210)</b>: tools, steps of fitting/repair, common faults → cause → remedy, safety rules, one diagram.','Learn every <b>electrical symbol</b> and draw the wiring and circuit diagrams until he can do them from memory, neatly labelled.','Practise the numericals: power, energy in units, electricity bill, Ohm’s law.','Answer in steps and points, not paragraphs. Examiners give marks per correct step.']],
+ ['English','+19',['Writing skills carry the most marks: write <b>one writing task every alternate day</b> (letter, email, report, speech, interview, story, expansion of an idea) in the exact board format.','Grammar "Do as directed": a little every day. These are sure marks.','Reading passages: underline the answer in the text before writing it. Answer in full sentences.','Keep a list of formats on one page and revise it every Sunday.']],
+ ['Science I','+15',['Paper pattern: one-mark questions, "Give scientific reasons", short answers, then 5-mark answers. Practise each type separately.','<b>Numericals</b> (gravitation, heat, lenses): write formula → values with units → answer with unit.','<b>Diagrams</b>: ray diagrams for lenses, electric motor and generator, Hope’s apparatus. Draw each 3 times.','Chemistry: balance equations daily; IUPAC names of carbon compounds; trends in the periodic table.']],
+ ['Geography','+13',['<b>Map and graph questions are sure marks</b>: map filling or map reading on every Geography day.','The whole book compares <b>India and Brazil</b>: make a two-column comparison chart for every chapter.','"Give geographical reasons" answers: 3–4 points each, using words from the textbook.','Draw the graph from given data neatly: title, scale, labelled axes.']],
+ ['Marathi','+12',['<b>व्याकरण</b> (समास, अलंकार, वाक्प्रचार, शब्दसिद्धी, वाक्यरूपांतर): a little every day. These are exact marks.','<b>उपयोजित लेखन</b>: पत्रलेखन, बातमी, जाहिरात, कथालेखन, निबंध. Write one piece every alternate day and get it checked.','Poems: learn meaning, theme and the lines often asked for explanation (रसग्रहण / काव्यसौंदर्य).','Neat handwriting and correct शुद्धलेखन; examiners notice both.']],
+ ['Science II','+10',['Definitions and "Give reasons" from every chapter: make flashcards.','Diagrams of the life-processes chapters: draw, label, repeat.','Environmental management, Social health and Disaster management are easy theory marks. Don’t skip them.','Chapter-end exercises fully written in a notebook.']],
+ ['History + Pol. Sci.','+5',['Already strong (34/40). Keep it warm in January only.','Make a timeline and a concept map for each chapter.','Political Science: short notes for elections, parties and movements, with one example each.']],
+ ['Maths I + II','+6',['Already 73/80. A little practice every day keeps it there.','Lose zero marks to silly mistakes: write every step, re-check signs and units.','Geometry weights marked in his book: Circle 12, Co-ordinate Geometry 12, Similarity 10, Pythagoras 7. Revise those first.','Constructions: sharp pencil, keep construction lines, write the steps of construction.']]];
+$('pbs').innerHTML=PB.map(p=>`<div class="pb"><h3>${p[0]}<span>${p[1]}</span></h3><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* chapter checklist */
+const C={
+ tech:{n:'Technical',g:[['',['ELE 201 विद्युत औष्णिक उपकरणांची दुरुस्ती व काळजी','ELE 202 इलेक्ट्रिक बेलची फिटिंग व दुरुस्ती','ELE 203 इलेक्ट्रिक ट्यूबलाईट दुरुस्ती व फिटिंग','ELE 204 सिंगल फेज ट्रान्सफॉर्मर – अभ्यास व टेस्टिंग','ELE 205 डी.सी. पॉवर सप्लाय','ELE 206 सोलर सेल व पॉवर सप्लाय','ELE 207 बॅटरी व इमर्जन्सी लाईट दुरुस्ती व काळजी','ELE 208 घरगुती वायरिंग (नियम व फिटिंग)','ELE 209 सिंगल फेज मोटर फिटिंग व टेस्टिंग','ELE 210 इंडक्शन कुकर / हॉट प्लेट – दुरुस्ती व काळजी']]]},
+ eng:{n:'English',g:[['Unit 1',['1.1 A Teenager’s Prayer','1.2 An Encounter of a Special Kind','1.3 Basketful of Moonlight','1.4 Be SMART...!','1.5 His First Flight']],['Unit 2',['2.1 You Start Dying Slowly','2.2 The Boy who Broke the Bank','2.3 The Twins','2.4 An Epitome of Courage','2.5 Book Review – Swami and Friends','2.6 World Heritage']],['Unit 3',['3.1 If...','3.2 A Lesson in Life from a Beggar','3.3 Stopping by Woods on a Snowy Evening','3.4 Let’s March!','3.5 The Alchemy of Nature']],['Unit 4',['4.1 The World is Mine','4.2 Bholi','4.3 O Captain! My Captain!','4.4 Unbeatable Super Mom – Mary Kom','4.5 Joan of Arc','4.6 A Brave Heart Dedicated to Science and Humanity']],['Skills',['Writing skills: all formats','Grammar: Do as directed','Reading: unseen passages']]]},
+ sci1:{n:'Science I',g:[['',['1 Gravitation','2 Periodic Classification of Elements','3 Chemical Reactions and Equations','4 Effects of Electric Current','5 Heat','6 Refraction of Light','7 Lenses','8 Metallurgy','9 Carbon Compounds','10 Space Missions']]]},
+ sci2:{n:'Science II',g:[['',['1 Heredity and Evolution','2 Life Processes in Living Organisms Part 1','3 Life Processes in Living Organisms Part 2','4 Environmental Management','5 Towards Green Energy','6 Animal Classification','7 Introduction to Microbiology','8 Cell Biology and Biotechnology','9 Social Health','10 Disaster Management']]]},
+ geo:{n:'Geography',g:[['',['१ क्षेत्रभेट','२ स्थान-विस्तार','३ प्राकृतिक रचना व जलप्रणाली','४ हवामान','५ नैसर्गिक वनस्पती व प्राणी','६ लोकसंख्या','७ मानवी वस्ती','८ अर्थव्यवस्था आणि व्यवसाय','९ पर्यटन, वाहतूक आणि संदेशवहन','नकाशा व आलेख सराव']]]},
+ mar:{n:'Marathi',g:[['भाग १',['१ जय जय हे भारत देशा','२ बोलतो मराठी...','३ आजी : कुटुंबाचं आगळ','४ उत्तमलक्षण','५ वसंतहृदय चैत्र','स्थूलवाचन: बालसाहित्यिका गिरिजा कीर']],['भाग २',['६ वस्तू','७ गवताचे पाते','८ वाट पाहताना','९ आश्वासक चित्र','१० आप्पांचे पत्र','स्थूलवाचन: मनक्या पेरेन लागा']],['भाग ३',['११ गोष्ट अरुणिमाची','१२ भरतवाक्य','१३ कर्ते सुधारक कर्वे','१४ काळे केस','१५ खोद आणखी थोडेसे','स्थूलवाचन: वीरांगना']],['भाग ४',['१६ आकाशी झेप घे रे','१७ सोनाली','१८ निर्णय','१९ तू झालास मूक समाजाचा नायक','२० सर्व विश्वचि व्हावे सुखी','स्थूलवाचन: व्युत्पत्ती कोश']],['लेखन',['उपयोजित लेखन','व्याकरण / भाषाभ्यास']]]},
+ his:{n:'History + Pol. Sci.',g:[['इतिहास',['१ इतिहासलेखन : पाश्चात्त्य परंपरा','२ इतिहासलेखन : भारतीय परंपरा','३ उपयोजित इतिहास','४ भारतीय कलांचा इतिहास','५ प्रसारमाध्यमे आणि इतिहास','६ मनोरंजनाची माध्यमे आणि इतिहास','७ खेळ आणि इतिहास','८ पर्यटन आणि इतिहास','९ ऐतिहासिक ठेव्यांचे जतन']],['राज्यशास्त्र',['१ संविधानाची वाटचाल','२ निवडणूक प्रक्रिया','३ राजकीय पक्ष','४ सामाजिक व राजकीय चळवळी','५ भारतीय लोकशाहीसमोरील आव्हाने']]]},
+ m1:{n:'Maths I',g:[['',['1 Linear Equations in Two Variables','2 Quadratic Equations','3 Arithmetic Progression','4 Financial Planning','5 Probability','6 Statistics']]]},
+ m2:{n:'Maths II',g:[['',['1 Similarity (10 marks)','2 Pythagoras Theorem (7 marks)','3 Circle (12 marks)','4 Geometric Constructions','5 Co-ordinate Geometry (12 marks)','6 Trigonometry','7 Mensuration']]]}};
+const KEY='ssc95-v1';const st=store.get(KEY,{});
+let cur=store.get(KEY+'-tab','tech');if(!C[cur])cur='tech';
+const items=k=>C[k].g.flatMap(g=>g[1]);
+const pct=k=>{const it=items(k);let d=0;it.forEach((_,i)=>{if(st[k+'|'+i+'|1'])d++;if(st[k+'|'+i+'|2'])d++});return Math.round(d/(it.length*2)*100)};
+function tabs(){$('tabs').innerHTML=Object.keys(C).map(k=>`<button class="btn" type="button" data-k="${k}" aria-pressed="${k===cur}">${C[k].n}<small>${pct(k)}%</small></button>`).join('')}
+function list(){let i=0;$('chk').innerHTML=C[cur].g.map(g=>(g[0]?`<li><span class="g">${esc(g[0])}</span><span></span><span></span></li>`:'')+g[1].map(t=>{const id=cur+'|'+(i++);
+ return`<li><span>${esc(t)}</span>${[1,2].map(r=>`<label><input type="checkbox" data-id="${id}|${r}"${st[id+'|'+r]?' checked':''}>R${r}</label>`).join('')}</li>`}).join('')).join('');prog()}
+function prog(){const p=pct(cur);$('pbar').style.width=p+'%';$('ptxt').textContent=`${C[cur].n}: ${p}% of both rounds done`}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;store.set(KEY+'-tab',cur);tabs();list()});
+$('chk').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)st[id]=1;else delete st[id];store.set(KEY,st);prog();tabs()});
+$('reset').addEventListener('click',()=>{Object.keys(st).filter(k=>k.startsWith(cur+'|')).forEach(k=>delete st[k]);store.set(KEY,st);tabs();list()});
+tabs();list();
+
+/* test log */
+const LK=KEY+'-log';const log=store.get(LK,{e:[]});if(!Array.isArray(log.e))log.e=[];
+$('logwrap').innerHTML=`<input id="logi" type="text" placeholder="e.g. 13 Dec – Sci I 31/40" aria-label="Test score"> <button type="button" id="logb" class="btn">Add</button><span id="logl" style="display:block;margin-top:6px"></span>`;
+const rl=()=>{$('logl').innerHTML=log.e.map((x,i)=>`<span style="display:inline-block;margin:2px 10px 2px 0;font-family:Kalam,cursive;color:var(--red)">${esc(x)} <button type="button" data-i="${i}" aria-label="Remove" style="border:0;background:none;color:var(--mut);cursor:pointer;min-width:28px;min-height:28px">×</button></span>`).join('')};
+$('logb').addEventListener('click',()=>{const v=$('logi').value.trim();if(!v)return;log.e.push(v);$('logi').value='';store.set(LK,log);rl()});
+$('logi').addEventListener('keydown',e=>{if(e.key==='Enter')$('logb').click()});
+$('logl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;log.e.splice(+b.dataset.i,1);store.set(LK,log);rl()});
+rl();
+}
+</script>
+</body>
+</html>
